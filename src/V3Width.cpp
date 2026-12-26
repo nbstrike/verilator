@@ -2455,7 +2455,7 @@ class WidthVisitor final : public VNVisitor {
         }
     }
     void visit(AstUnbounded* nodep) override {
-        if (nodep->didWidth()) return;  // From a parameter, so might be in an unused branch
+        if (nodep->didWidth()) return;  // From a substituted parameter reference
         nodep->dtypeSetInt();  // Used in int context
         if (VN_IS(nodep->backp(), IsUnbounded)) return;  // Ok, leave
         if (VN_IS(nodep->backp(), BracketArrayDType)) return;  // Ok, leave
